@@ -42,7 +42,7 @@ transparent web view.
 ## Installing
 
 Download the `.dmg` from the
-[Releases](https://github.com/pushpendra/rust-alt-tab/releases) page (or build
+[Releases](https://github.com/Pushpendra1998/Rust-Alt-Tab/releases) page (or build
 it yourself — see [Building](#building)), then:
 
 1. Open the `.dmg` and drag **rust-alt-tab** to Applications.
