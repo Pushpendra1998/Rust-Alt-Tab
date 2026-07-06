@@ -1,0 +1,134 @@
+/* Transparent window; the panel is the visible surface. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#switcher {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.panel {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  background: rgba(24, 24, 27, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow-x: auto;
+  animation: panel-in 130ms ease-out;
+}
+
+/* No visible scrollbar — selection auto-scrolls into view. */
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  cursor: pointer;
+  flex: 0 0 auto;
+  width: 172px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition:
+    background 90ms ease-out,
+    border-color 90ms ease-out,
+    transform 90ms ease-out;
+}
+
+.item.selected {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #0a84ff;
+  transform: scale(1.02);
+}
+
+.thumb {
+  position: relative;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.thumb img.shot {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* App icon badge, native-switcher style. */
+.thumb img.icon {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Minimized / other-Space windows. */
+.item.offscreen img.shot {
+  opacity: 0.4;
+}
+
+.badge {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #ffd60a;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.name {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

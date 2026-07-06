@@ -1,0 +1,28 @@
+[package]
+name = "rust-alt-tab"
+version = "0.2.1"
+description = "A window switcher for macOS (Cmd+Tab / Cmd+` replacement)"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-single-instance = "2"
+core-graphics = "0.24"
+core-foundation = "0.10"
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+objc = "0.2"
+foreign-types = "0.5"
+
+# The old `objc` crate's macros trip unexpected_cfgs on every msg_send!.
+[lints.rust]
+unexpected_cfgs = "allow"
+
+[profile.release]
+lto = true
+strip = true

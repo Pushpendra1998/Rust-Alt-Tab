@@ -1,0 +1,13 @@
+# Rust / Cargo build output
+target/
+src-tauri/target/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Local editor / assistant state
+.claude/

@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Allow the switcher overlay to use core APIs (events, invoke)","local":true,"windows":["switcher"],"permissions":["core:default"]}}
